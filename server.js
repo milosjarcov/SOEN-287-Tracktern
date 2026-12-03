@@ -1,10 +1,4 @@
-// Tracktern server. All the server code is in this file, in this order:
-//   1. Setup
-//   2. Helper functions
-//   3. The board page
-//   4. Sign up, log in, log out
-//   5. Applications: list, add, edit, delete
-//   6. Errors
+// Tracktern server
 
 
 // ---------- 1. Setup ----------

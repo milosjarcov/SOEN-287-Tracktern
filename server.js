@@ -96,13 +96,8 @@ function checkApplication(application) {
   if (application.link !== '' && !application.link.startsWith('http://') && !application.link.startsWith('https://')) {
     return 'The link must start with http:// or https://';
   }
-  // The deadline must be a real day: turn it into a date and back into text (the first 10
-  // characters of toISOString). A day like 2026-02-30 comes back different or as "Invalid Date".
-  if (application.deadline !== '') {
-    const date = new Date(application.deadline);
-    if (isNaN(date) || date.toISOString().slice(0, 10) !== application.deadline) {
-      return 'The deadline must be a real date like 2026-11-28.';
-    }
+  if (application.deadline !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(application.deadline)) {
+    return 'The deadline must be a date like 2026-11-28.';
   }
   if (!['saved', 'applied', 'oa', 'interview', 'offer', 'rejected'].includes(application.stage)) {
     return 'The stage is not valid.';
